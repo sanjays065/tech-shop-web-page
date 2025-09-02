@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</Details>
+    </title>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        .icon-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 0px;
+            bottom: 80px;
+        }
+
+        .icon-box {
+            position: relative;
+            text-align: center;
+            cursor: pointer;
+            left: 85vh;
+            bottom: 50px;
+
+        }
+
+        .icon-box ion-icon {
+            font-size: 30px;
+            color: #616060;
+            transition: 0.3s;
+        }
+
+        .hover-text {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .icon-box:hover ion-icon {
+            color: grey;
+        }
+
+        .icon-box:hover .hover-text {
+            opacity: 1;
+        }
+
+        body {
+            background: rgba(0, 0, 0, 0.93);
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        header h2 {
+            color: rgb(237, 9, 9);
+            margin: 0 0 20px 0;
+        }
+
+        .product-container {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .thumbnails {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .thumbnails img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border: 1px solid #7a7878;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: border 0.3s;
+        }
+
+
+        .main-image img {
+            width: 380px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .product-info {
+            flex: 1;
+            color: white;
+        }
+
+        .product-info h2 {
+            margin: 0;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+        }
+
+        .rating .stars {
+            color: red;
+            font-size: 20px;
+        }
+
+        .rating .count {
+            color: grey;
+            margin-left: 10px;
+        }
+
+        .price {
+            font-size: 24px;
+            margin: 15px 0 5px;
+        }
+
+        .price del {
+            color: grey;
+            margin-left: 8px;
+            font-size: 18px;
+        }
+
+        .save {
+            color: green;
+            margin-bottom: 10px;
+        }
+
+        .stock-btn {
+            background: green;
+            color: white;
+            font-weight: bold;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: default;
+        }
+
+        .tax {
+            color: grey;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid grey;
+            margin: 20px 0;
+        }
+
+        .offers button {
+            background-color: #1e1d1d;
+            color: white;
+            border: 1px solid #aaa;
+            padding: 6px 12px;
+            margin-right: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .cart-btn {
+            margin-top: 15px;
+            padding: 12px;
+            background: red;
+            color: white;
+            border: none;
+            width: 50%;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: #cc0000;
+        }
+
+        .topbutton {
+            display: flex;
+            justify-content: flex-start;
+            margin-left: 30%;
+            gap: 50px;
+            margin-top: 100px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: 0;
+            background: transparent;
+            color: beige;
+            transition: all 0.5s ease;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+
+        }
+
+
+        .btn:first-child {
+            background-color: red;
+        }
+
+        .btn:hover {
+            background-color: red;
+        }
+
+        .foothead {
+            color: #aaa;
+            margin-bottom: 15px;
+            top: 20px;
+        }
+
+        .Specifications {
+            display: flex;
+            gap: 150px;
+            margin-left: 15vh;
+        }
+
+        .Specifications ul {
+            list-style: none;
+            padding: 30px;
+            margin: 0px;
+        }
+
+        .Specifications ul li {
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: #aaa;
+            padding: 2px 6px;
+            transition: all 0.3s ease;
+        }
+
+
+        .Specifications .name li:hover {
+            background-color: red;
+            color: white;
+            font-weight: bold;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .Specifications .values li {
+            color: #ddd;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px 40px;
+            position: relative;
+            top: 50px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            border-radius: 5px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            border-width: 1px;
+            border-color: rgb(167, 165, 165);
+            border-style: solid;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .star {
+            color: red;
+            font-size: 14px;
+            margin-bottom: 5px;
+            position: relative;
+            bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            margin: 10px 0;
+            position: relative;
+            bottom: 20px;
+        }
+
+        .product-caption {
+            font-size: 12px;
+            color: grey;
+            font-weight: bold;
+            position: relative;
+            bottom: 20px;
+            margin-bottom: 10px;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid grey;
+            margin: 20px 0 0px;
+            width: auto;
+            position: relative;
+            bottom: 20px;
+        }
+
+
+        .new {
+            font-size: 18px;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            bottom: 15px;
+        }
+
+        .old {
+            font-size: 14px;
+            text-decoration: line-through;
+            color: #888;
+            margin-left: 8px;
+            position: relative;
+            bottom: 15px;
+        }
+
+        .cart-btn {
+            margin-top: 12px;
+            padding: 10px;
+            background: red;
+            color: white;
+            border: none;
+            width: 100%;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            position: relative;
+            bottom: 15px;
+            transition: background 0.3s;
+
+        }
+
+        .cart-btn:hover {
+            background: darkred;
+        }
+
+        .related {
+            color: aliceblue;
+            text-align: center;
+            font-size: 25px;
+        }
+
+        .advantages {
+            color: white;
+            text-align: center;
+            position: relative;
+            top: 100px;
+        }
+
+        .ouradvantage {
+            color: white;
+            display: flex;
+            position: relative;
+            top: 150px;
+            left: 15vh;
+            gap: 200px;
+        }
+
+        .ships {
+            line-height: 0;
+            color: grey;
+        }
+
+        .express {
+            margin-bottom: 0;
+            line-height: 0;
+        }
+
+        .icon2 {
+            position: relative;
+            right: 30px;
+            bottom: 35px;
+            color: #cc0000;
+        }
+
+        .footer {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 20px;
+            position: relative;
+            top: 200px;
+            left: 5vh;
+        }
+
+        .footer h3 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer ul li a {
+            text-decoration: none;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .footer ul li a:hover {
+            color: red;
+        }
+
+        .subscribe input {
+            padding: 10px;
+            width: 80%;
+            border: none;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            background-color: black;
+            border-width: 1px;
+            border-color: rgb(167, 165, 165);
+            border-style: solid;
+            position: relative;
+
+        }
+
+        .subscribe p {
+            word-spacing: 4px;
+            line-height: 1.2;
+            color: rgb(167, 165, 165);
+        }
+
+        .subscribe button {
+            padding: 10px 20px;
+            border: none;
+            background: red;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            bottom: 100px;
+
+        }
+
+        .subscribe button:hover {
+            background: darkred;
+        }
+
+        .foothead {
+            position: relative;
+            left: 15vh;
+            color: rgb(105, 102, 102);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #777;
+            padding-bottom: 20px;
+            position: relative;
+            top: 250px;
+            right: 85vh;
+        }
+
+        .footlogo {
+            position: relative;
+            left: 175vh;
+            bottom: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h2>TECH-SHOP</h2>
+    </header>
+    <div class="icon-container">
+        <div class="icon-box">
+            <ion-icon name="search-outline"></ion-icon>
+            <div class="hover-text">Search</div>
+        </div>
+        <div class="icon-box">
+            <a href="./Cartproducts.html">
+            <ion-icon name="cart-outline"></ion-icon>
+            </a>
+            <div class="hover-text">Cart</div>
+        </div>
+        <div class="icon-box">
+            <ion-icon name="person-circle-outline"></ion-icon>
+            <div class="hover-text">Profile</div>
+        </div>
+    </div>
+
+    <div class="product-container">
+        <div class="thumbnails">
+            <img src="./image/topimg1.png" alt="Thumb 1" class="active">
+            <img src="./image/titleimg2.png" alt="Thumb 2">
+            <img src="./image/titleimg3.png" alt="Thumb 3">
+            <img src="./image/titleimg4.png" alt="Thumb 4">
+        </div>
+
+        <!-- Main Image -->
+        <div class="main-image">
+            <img src="./image/topimg1.png" alt="Main Product">
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-info">
+            <h2>JBL Live 660NC</h2>
+            <p style="font-size: 16px; font-weight:bold; margin: 5px 0;">Wireless Over-Ear NC Headphones</p>
+
+            <div class="rating">
+                <span class="stars">&#9733;&#9733;&#9733;&#9733;</span>
+                <span class="count">| 1234 Ratings</span>
+            </div>
+
+            <hr>
+
+            <div class="price">
+                ₹9,999 <del>₹14,999</del>
+            </div>
+            <div class="save">You save ₹5,000 (33%)</div>
+            <button class="stock-btn">&check; In Stock</button>
+            <p class="tax">(inclusive of all taxes)</p>
+
+            <hr>
+
+            <div class="offers">
+                <h3>Offers and Discounts</h3>
+                <button>No Cost EMI on Credit Card</button>
+                <button>Pay Later & Avail Cashback</button>
+            </div>
+
+            <hr>
+
+            <button class="cart-btn">Add to cart</button>
+        </div>
+    </div>
+    <div class="topbutton">
+        <button class="btn">Specifications</button>
+        <button class="btn">overview</button>
+        <button class="btn">reviews</button>
+    </div>
+    <div class="Specifications">
+        <ul class="name">
+            <li>Brand</li>
+            <li>Model</li>
+            <li>Generic Name</li>
+            <li>Headphone Type</li>
+            <li>Connectivity</li>
+            <li>Microphone</li>
+        </ul>
+
+        <ul class="values">
+            <li>JBL</li>
+            <li>JBL Live 660NC</li>
+            <li>Headphones</li>
+            <li>Over Ear</li>
+            <li>Wireless</li>
+            <li>Yes</li>
+        </ul>
+    </div>
+    <div class="related">
+        <h3>Related Products</h3>
+    </div>
+    <div class="products">
+        <div class="card">
+            <img src="./image/topimg10.png" alt="relimg1">
+            <div class="description">
+                <p class="star" style="font-size:30px; color:red;">&#9733;&#9733;&#9733;&#9733;</p>
+                <div class="product-title">GOBOULT (previously Boult) Y1</div>
+                <p class="product-caption">On-Ear Wireless Headphones</p>
+                <hr class="divider">
+                <span class="new">&#8377;1,299</span>
+                <span class="old">&#8377;4,999</span>
+                <button class="cart-btn">Add to cart</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./image/relimg2.png" alt="relimg2">
+            <div class="description">
+                <p class="star" style="font-size:30px; color:red;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <div class="product-title">JBL Flip 6 </div>
+                <p class="product-caption"> Customize Audio 30 W Bluetooth Speaker </p>
+                <hr class="divider">
+                <span class="new">&#8377;1,099</span>
+                <span class="old">&#8377;2,999</span>
+                <a><button class="cart-btn">Add to cart</button></a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./image/relimg3.png" alt="relimg3 ">
+            <div class="description">
+                <p class="star" style="font-size:30px; color:red;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <div class="product-title">boAt Rockerz 512 ANC </div>
+                <p class="product-caption">On-Ear Wireless Headphones</p>
+                <hr class="divider">
+                <span class="new">&#8377;999</span>
+                <span class="old">&#8377;5,4999</span>
+                <button class="cart-btn">Add to cart</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./image/relimg4.png" alt="relimg4 ">
+            <div class="description">
+                <p class="star" style="font-size:30px; color:red;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <div class="product-title">boAt Airdopes Drift </div>
+                <p class="product-caption">boAt Airdopes Drift with Beast Mode, Blazing LEDs, </p>
+                <hr class="divider">
+                <span class="new">&#8377;5,299</span>
+                <span class="old">&#8377;1,999</span>
+                <button class="cart-btn">Add to cart</button>
+            </div>
+        </div>
+    </div>
+    <div class="advantages">
+        <h3>Our Advantages</h3>
+    </div>
+    <div class="ouradvantage">
+        <div class="express">
+            <h5>Express Delivery</h5>
+            <p class="ships">Ships in 24 Hours</p>
+            <div class="icon2"><ion-icon name="car"></ion-icon></div>
+        </div>
+        <div class="express">
+            <h5>Brand Warranty</h5>
+            <p class="ships"> 100% Original products</p>
+            <div class="icon2"><ion-icon name="shield-half-outline"></ion-icon></div>
+        </div>
+        <div class="express">
+            <h5>Exciting Deals</h5>
+            <p class="ships">On all prepaid orders</p>
+            <div class="icon2"><ion-icon name="pricetags-sharp"></ion-icon></div>
+        </div>
+        <div class="express">
+            <h5>Secure Payments</h5>
+            <p class="ships"> SSL/Secure certificate</p>
+            <div class="icon2"><ion-icon name="card"></ion-icon></div>
+        </div>
+    </div>
+    <footer>
+        <div class="footer">
+            <div class="subscribe">
+                <h2 style="color: white;">Tech-Shop </h2>
+                <p>Subscribe to our email alerts to receive early discount offers,and new product info.</p>
+                <input type="email" placeholder="Email Address"><br>
+                <button style="bottom: 10px;">Subscribe</button>
+            </div>
+
+            <div class="foothead">
+                <h3>Help</h3>
+                <ul>
+                    <li>FAQs</a></li>
+                    <li>Track Order</li>
+                    <li>Cancel Order</li>
+                    <li>Return Order</li>
+                    <li>Warranty Info</li>
+                </ul>
+            </div>
+            <div class="foothead">
+                <h3>Policies</h3>
+                <ul>
+                    <li>Return Policy</li>
+                    <li>Security</li>
+                    <li>Sitemap</li>
+                    <li>Privacy Policy</li>
+                    <li>Terms & Conditions</li>
+                </ul>
+            </div>
+
+            <div class="foothead">
+                <h3>Company</h3>
+                <ul>
+                    <li>About Us</li>
+                    <li>Contact Us</li>
+                    <li>Service</li>
+                    <li>Careers</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Tech-Shop | All Rights Reserved
+            <div class="footlogo">
+                <ion-icon name="logo-facebook"></ion-icon>
+                <ion-icon name="logo-twitter"></ion-icon>
+                <ion-icon name="logo-instagram"></ion-icon>
+                <ion-icon name="logo-linkedin"></ion-icon>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

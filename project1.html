@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="eng">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Shop</title>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <style>
+        body {
+            background-color: rgba(0, 0, 0, 0.877);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .icon-container {
+            position: absolute;
+            top: 15px;
+            left: 90%;
+            display: flex;
+            gap: 20px;
+        }
+
+        .icon-box {
+            position: relative;
+            font-size: 28px;
+            cursor: pointer;
+            color: grey;
+        }
+
+        .icon-box .hover-text {
+            position: absolute;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: grey;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .icon-box:hover .hover-text {
+            opacity: 1;
+        }
+
+        .heading {
+            color: aliceblue;
+            margin: top;
+            margin-left: 30px;
+        }
+
+        .banner {
+            width: 400px;
+            height: 100px;
+            color: aliceblue;
+            display: grid;
+            position: relative;
+            left: 300px;
+            top: 150px;
+        }
+
+        .bannerimg {
+            display: flex;
+            position: relative;
+            left: 800px;
+            bottom: 50px;
+            /* display: flex;
+            justify-content: center;
+            align-items: center;*/
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: gray;
+            margin-right: 10px;
+            top: 5px;
+        }
+
+        .new-price {
+            font-weight: bold;
+            color: rgb(224, 230, 224);
+            font-size: 22px;
+            top: 100px;
+            padding-top: 100px;
+        }
+
+        .buttonshop {
+            background-color: red;
+            color: aliceblue;
+            display: block;
+            margin: 10px 0;
+            bottom: 20px;
+        }
+
+        .feature {
+            text-align: center;
+            color: beige;
+        }
+
+        .featureproduct {
+            display: flex;
+            justify-content: space-between;
+            color: beige;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .topbutton {
+            display: flex;
+            justify-content: flex-start;
+            margin-left: 30%;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: 0;
+            background: transparent;
+            color: beige;
+            transition: all 0.5s ease;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+
+        .btn:first-child {
+            background-color: red;
+        }
+
+        .btn:hover {
+            background-color: red;
+        }
+
+        .products {
+            display: grid;
+            position: absolute;
+            bottom: -280vh;
+            margin-left: 100px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 10px;
+        }
+
+        .star {
+            position: relative;
+            bottom: 20px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            color: white;
+            font-weight: bold;
+            margin: 10px 0;
+            position: relative;
+            top: 10px;
+        }
+
+        .product-caption {
+            font-size: 13px;
+            color: grey;
+            font-weight: bold;
+            position: relative;
+            top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid grey;
+            margin: 20px 0 0px;
+        }
+
+        .price {
+            font-size: 18px;
+            color: white;
+            font-weight: bold;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .old {
+            font-size: 14px;
+            color: #888;
+            margin-left: 10px;
+            display: inline-block;
+            vertical-align: middle;
+            text-decoration: line-through;
+        }
+
+        .cart-btn {
+            margin-top: 12px;
+            padding: 10px;
+            background: red;
+            color: white;
+            border: none;
+            width: 100%;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            position: relative;
+            bottom: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: #cc0000;
+        }
+
+        .browseall {
+            color: white;
+            font-size: 25px;
+            align-items: center;
+            position: relative;
+            top: 150px;
+        }
+
+        .advantages {
+            color: white;
+            text-align: center;
+            position: relative;
+            top: 205vh;
+
+        }
+
+        .ouradvantage {
+            color: white;
+            display: flex;
+            position: relative;
+            top: 205vh;
+            left: 15vh;
+            gap: 200px;
+        }
+
+        .ships {
+            line-height: 0;
+            color: grey;
+        }
+
+        .express {
+            margin-bottom: 0;
+            line-height: 0;
+        }
+
+        .icon2 {
+            position: relative;
+            right: 30px;
+            bottom: 35px;
+            color: #cc0000;
+        }
+
+        .footer {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 20px;
+            position: relative;
+            top: 210vh;
+            left: 5vh;
+        }
+
+        .footer h3 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer ul li a {
+            text-decoration: none;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .footer ul li a:hover {
+            color: red;
+        }
+
+        .subscribe input {
+            padding: 10px;
+            width: 80%;
+            border: none;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            background-color: black;
+            border-width: 1px;
+            border-color: rgb(167, 165, 165);
+            border-style: solid;
+            position: relative;
+
+        }
+
+        .subscribe p {
+            word-spacing: 4px;
+            line-height: 1.2;
+            color: rgb(167, 165, 165);
+        }
+
+        .subscribe button {
+            padding: 10px 20px;
+            border: none;
+            background: red;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            bottom: 100px;
+
+        }
+
+        .subscribe button:hover {
+            background: darkred;
+        }
+
+        .foothead {
+            position: relative;
+            left: 15vh;
+            color: rgb(105, 102, 102);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #777;
+            padding-bottom: 20px;
+            position: relative;
+            top: 210vh;
+            right: 85vh;
+        }
+
+        .footlogo {
+            position: relative;
+            left: 175vh;
+            bottom: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="heading">
+            <h2> TECH SHOP</h2>
+
+        </div>
+
+        <div class="icon-container">
+            <div class="icon-box">
+                <ion-icon name="search-outline"></ion-icon>
+                <div class="hover-text">Search</div>
+            </div>
+            <div class="icon-box">
+                <ion-icon name="cart-outline"></ion-icon>
+                <div class="hover-text">Cart</div>
+            </div>
+            <div class="icon-box">
+                <ion-icon name="person-circle-outline"></ion-icon>
+                <div class="hover-text">Profile</div>
+            </div>
+    </header>
+    <!-- banner page-->
+    <div class="banner">
+        <nav>
+
+            <h4>boAt Rockerz</h4>
+            <h2>Experience powerful bass, crystal-clear sound, and all-day comfort with Boat headphones</h2>
+            <span class="old-price">₹7999</span>
+            <span class="new-price">₹4999</span>
+            <button class="buttonshop">Shop now</button>
+    </div>
+
+    <div class="bannerimg"><img src="./image/headphone.png" alt="head1">
+    </div>
+    </nav>
+
+    <!-- feauterd product-->
+    <div class="feature">
+        <h2>featured products</h2>
+    </div>
+    <section class="featureproduct">
+
+        <figure>
+            <h6 style="font-size: 20px;">boAt Nirvana Eutopia</h6>
+            <img src="./image/headphone2.png" alt="head2" width="250px" height="250px">
+            <span class="old-price">₹8999</span>
+            <span class="new-price">₹5999</span>
+
+        </figure>
+        <figure>
+            <h6 style="font-size: 20px;">boAt Airpodes 161</h6>
+            <img src="./image/headphone3.png" alt="head2" width="250px" height="250px">
+            <span class="old-price">₹9999</span>
+            <span class="new-price">₹4999</span>
+        </figure>
+        <figure>
+            <h6 style="font-size: 20px;">boAt alpha 71</h6>
+            <img src="./image/headphone4.png" alt="head2" width="250px" height="250px">
+            <span class="old-price">₹10999</span>
+            <span class="new-price">₹6999</span>
+        </figure>
+        <figure>
+            <h6 style="font-size: 20px;">boAt Rockerz 255</h6>
+            <img src="./image/headphone5.png" alt="head2" width="250px" height="250px">
+            <span class="old-price">₹3999</span>
+            <span class="new-price">₹2999</span>
+        </figure>
+
+    </section>
+    <!--top products-->
+    <h2 style="text-align:center;color: beige;margin: 20px;"> Top Products</h2>
+    <div class="topbutton">
+        <button class="btn">All</button>
+        <button class="btn">Headphones</button>
+        <button class="btn">Earbuds</button>
+        <button class="btn">Earphones</button>
+        <button class="btn">Neckbands</button>
+    </div>
+    <div class="products">
+        <div class="card">
+            <img src="./image/topimg1.png" alt="JBL Live 660NC">
+            <div class="description">
+                <p class="star" style="font-size:30px; color:red;">&#9733;&#9733;&#9733;&#9733;</p>
+                <div class="product-title">JBL Live 660NC</div>
+                <p class="product-caption">Wireless Over-Ear NCHeadphones</p>
+                <hr class="divider">
+                <p class="price"><span class="new">&#8377;9,999</span>
+                    <span class="old">&#8377;14,999</span>
+                </p>
+                <a href="./productdetails.html"> <button class="cart-btn">Add to cart</button>
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="./image/topimg2.png" alt="boAt Rockerz 518">
+            <div class="description">
+                <p class="star" style="font-size:30px; color:red;">&#9733;&#9733;&#9733;</p>
+                <div class="product-title">boAt Rockerz 518</div>
+                <p class="product-caption">On-Ear Wireless Headphones</p>
+                <hr class="divider">
+                <p class="price"><span class="new">&#8377;1,299</span>
+                    <span class="old">&#8377;4,999</span>
+                </p>
+                <button class="cart-btn">Add to cart</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="./image/topimg3.png" alt="boAt Airpods 131">
+            <div class="description">
+                <p class="star" style="font-size:30px; color:red;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <div class="product-title">boAt Airpods 131</div>
+                <p class="product-caption"> Wireless In-Ear Earbuds</p>
+                <hr class="divider">
+                <p class="price"><span class="new">&#8377;1,099</span>
+                    <span class="old">&#8377;2,999</span>
+                </p>
+                <button class="cart-btn">Add to cart</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="./image/topimg4.png" alt="boAt Air web">
+            <div class="description">
+                <p class="star" style="font-size:30px; color:red;">&#9733;&#9733;&#9733;</p>
+                <div class="product-title">boAt Air web</div>
+                <p class="product-caption">In-Ear Wired Earphones</p>
+                <hr class="divider">
+                <p class="price"><span class="new">&#8377;799</span>
+                    <span class="old">&#8377;1,999</span>
+                </p>
+                <button class="cart-btn">Add to cart</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="./image/topimg5.png" boAt Airdopes 219">
+            <div class="description">
+                <p class="star" style="font-size:30px; color:red;">&#9733;&#9733;&#9733;&#9733;</p>
+                <div class="product-title">boAt Airdopes 219</div>
+                <p class="product-caption">Forest Sage, True Wireless</p>
+                <hr class="divider">
+                <p class="price"><span class="new">&#8377;1,999</span>
+                    <span class="old">&#8377;3,999</span>
+                </p>
+                <button class="cart-btn">Add to cart</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./image/topimg6.png" alt="boAt Airdopes 131 Gen 2">
+            <div class="description">
+                <p class="star" style="font-size:30px; color:red;">&#9733;&#9733;&#9733;</p>
+                <div class="product-title">boAt Ai"rdopes 131 Gen 2</div>
+                <p class="product-caption">On-Ear Wireless Headphones</p>
+                <hr class="divider">
+                <p class="price"><span class="new">&#8377;999</span>
+                    <span class="old">&#8377;2,999</span>
+                </p>
+                <button class="cart-btn">Add to cart</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./image/topimg7.png" alt="boAt Rockerz 255 Pro+">
+            <div class="description">
+                <p class="star" style="font-size:30px; color:red;">&#9733;&#9733;&#9733;&#9733;</p>
+                <div class="product-title">boAt Rockerz 255 Pro+</div>
+                <p class="product-caption">Active Black, In the Ear</p>
+                <hr class="divider">
+                <p class="price"><span class="new">&#8377;1,099</span>
+                    <span class="old">&#8377;3,999</span>
+                </p>
+                <button class="cart-btn">Add to cart</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./image/topimg8.png" alt="boAt Rockerz 110 with 40 HRS Playback">
+            <div class="description">
+                <p class="star" style="font-size:30px; color:red;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <div class="product-title">boAt Rockerz 110 with 40 HRS Playback</div>
+                <p class="product-caption">On-Ear Wired Neckband</p>
+                <hr class="divider">
+                <p class="price"><span class="new">&#8377;899</span>
+                    <span class="old">&#8377;2,499</span>
+                </p>
+                <button class="cart-btn">Add to cart</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./image/topimg9.png" alt="OnePlus Bullets Wireless Z2 Bluetooth">
+            <div class="description">
+                <p class="star" style="font-size:30px; color:red;">&#9733;&#9733;&#9733;&#9733;</p>
+                <div class="product-title">OnePlus Bullets Wireless Z2 Bluetooth</div>
+                <p class="product-caption">In-Ear Wireless Headphones</p>
+                <hr class="divider">
+                <p class="price"><span class="new">&#8377;1,572</span>
+                    <span class="old">&#8377;2,299</span>
+                </p>
+                <button class="cart-btn">Add to cart</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./image/topimg10.png" alt="GOBOULT (previously Boult) Y1 ">
+            <div class="description">
+                <p class="star" style="font-size:30px; color:red;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <div class="product-title">GOBOULT (previously Boult) Y1 </div>
+                <p class="product-caption">On-Ear Wireless Headphones</p>
+                <hr class="divider">
+                <p class="price"><span class="new">&#8377;999</span>
+                    <span class="old">&#8377;5,4999</span>
+                </p>
+
+                <button class="cart-btn">Add to cart</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./image/topimg11.png" alt="Techio Black Earbuds ">
+            <div class="description">
+                <p class="star" style="font-size:30px; color:red;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <div class="product-title">Techio Black Earbuds </div>
+                <p class="product-caption">True Wireless Stereo</p>
+                <hr class="divider">
+                <p class="price"><span class="new">&#8377;5,299</span>
+                    <span class="old">&#8377;1,999</span>
+                </p>
+                <button class="cart-btn">Add to cart</button>
+            </div>
+        </div>
+        <div class="card">
+            <div class="browseall">Browse <br> All Products &#8594;</div>
+        </div>
+    </div>
+    <div class="advantages">
+        <h3>Our Advantages</h3>
+    </div>
+    <div class="ouradvantage">
+        <div class="express">
+            <h5>Express Delivery</h5>
+            <p class="ships">Ships in 24 Hours</p>
+            <div class="icon2"><ion-icon name="car"></ion-icon></div>
+        </div>
+        <div class="express">
+            <h5>Brand Warranty</h5>
+            <p class="ships"> 100% Original products</p>
+            <div class="icon2"><ion-icon name="shield-half-outline"></ion-icon></div>
+        </div>
+        <div class="express">
+            <h5>Exciting Deals</h5>
+            <p class="ships">On all prepaid orders</p>
+            <div class="icon2"><ion-icon name="pricetags-sharp"></ion-icon></div>
+        </div>
+        <div class="express">
+            <h5>Secure Payments</h5>
+            <p class="ships"> SSL/Secure certificate</p>
+            <div class="icon2"><ion-icon name="card"></ion-icon></div>
+        </div>
+    </div>
+    <footer>
+        <div class="footer">
+            <div class="subscribe">
+                <h2 style="color: white;">Tech-Shop </h2>
+                <p>Subscribe to our email alerts to receive early discount offers,and new product info.</p>
+                <input type="email" placeholder="Email Address"><br>
+                <button style="bottom: 10px;">Subscribe</button>
+            </div>
+
+            <div class="foothead">
+                <h3>Help</h3>
+                <ul>
+                    <li>FAQs</a></li>
+                    <li>Track Order</li>
+                    <li>Cancel Order</li>
+                    <li>Return Order</li>
+                    <li>Warranty Info</li>
+                </ul>
+            </div>
+            <div class="foothead">
+                <h3>Policies</h3>
+                <ul>
+                    <li>Return Policy</li>
+                    <li>Security</li>
+                    <li>Sitemap</li>
+                    <li>Privacy Policy</li>
+                    <li>Terms & Conditions</li>
+                </ul>
+            </div>
+
+            <div class="foothead">
+                <h3>Company</h3>
+                <ul>
+                    <li>About Us</li>
+                    <li>Contact Us</li>
+                    <li>Service</li>
+                    <li>Careers</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Tech-Shop | All Rights Reserved
+            <div class="footlogo">
+                <ion-icon name="logo-facebook"></ion-icon>
+                <ion-icon name="logo-twitter"></ion-icon>
+                <ion-icon name="logo-instagram"></ion-icon>
+                <ion-icon name="logo-linkedin"></ion-icon>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
